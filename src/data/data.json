@@ -20,6 +20,7 @@
     "roles": [
       "Frontend Engineer",
       "React & TypeScript Developer",
+      "React Native Developer",
       "Backend Developer",
       "Full Stack Developer"
     ],
@@ -32,17 +33,17 @@
 
   "about": {
     "label": "01 — About",
-    "title": "A frontend",
-    "accent": "generalist.",
-    "caption": "EEE graduate by training, web developer by trade. I gravitate to the seam where visual design meets the code that actually runs it.",
+    "title": "Frontend, full-stack",
+    "accent": "& mobile.",
+    "caption": "EEE graduate by training, web and mobile developer by trade. I gravitate to the seam where visual design meets the code that actually runs it.",
     "leadAccent": "Frontend Engineer",
     "leadTail": "shipping React + TypeScript at Workhall.",
-    "blurb": "Electrical & Electronics Engineering graduate turned web developer. I build accessible, performant interfaces — currently shipping React + TypeScript products at Workhall.",
-    "blurb2": "2.5+ years building scalable web apps with React, TypeScript, Redux, and Node. I've cut load times by 20%, boosted team efficiency by 40%, and publish open-source packages. Always open to interesting collaborations.",
+    "blurb": "Electrical & Electronics Engineering graduate turned web and mobile developer. I build accessible, performant interfaces — currently shipping React + TypeScript products at Workhall.",
+    "blurb2": "3+ years building scalable web and mobile apps with React, React Native, TypeScript, Redux, and Node. I've cut load times by 20%, boosted team efficiency by 40%, and maintain two open-source calendar libraries. Always open to interesting collaborations.",
     "stats": [
       { "num": "3+", "lbl": "Years Building" },
-      { "num": "5", "lbl": "Featured Projects" },
-      { "num": "15+", "lbl": "Tooling Stack" }
+      { "num": "7", "lbl": "Featured Projects" },
+      { "num": "20", "lbl": "Tooling Stack" }
     ]
   },
 
@@ -50,26 +51,68 @@
     "label": "02 — Personal projects",
     "title": "Side projects",
     "accent": "I've built.",
-    "caption": "Built outside of work — open-source utilities, weekend experiments, and small products I shipped on my own.",
+    "caption": "Built outside of work — open-source utilities, weekend experiments, and apps I build on my own.",
     "page": {
       "label": "Personal projects",
       "title": "Everything",
-      "accent": "I've shipped.",
+      "accent": "I've built.",
       "caption": "The full list — open-source utilities, weekend experiments, and small products built outside of work."
     },
     "items": [
       {
         "label": "Calendar Simple",
+        "month": "May",
         "year": 2026,
         "cat": "Library",
-        "desc": "Production-grade React calendar library published to npm. Features Month, Week, Day, Schedule and Custom Days views, rich event management with multi-day spanning and custom styling, full TypeScript support, ARIA accessibility, keyboard navigation, dark mode, RTL, and i18n via Luxon.",
-        "tags": ["NPM", "React", "TypeScript", "Luxon"],
+        "desc": "Production-grade React calendar library published to npm. Features Month, Week, Day, Schedule and Custom Days views, drag and resize, RFC 5545 recurring events, touch swipe, ARIA accessibility, keyboard navigation, dark mode, RTL, and i18n via Luxon.",
+        "tags": ["npm", "React", "TypeScript", "Luxon"],
         "img": "assets/projects/Calendar-Simple.png",
-        "view": "https://calendarsimple.netlify.app",
-        "code": "https://github.com/Jaganath-MSJ/CalendarSimple"
+        "view": "https://jaganath-msj.github.io/CalendarSimple/",
+        "code": "https://github.com/Jaganath-MSJ/CalendarSimple",
+        "npm": "https://www.npmjs.com/package/calendar-simple"
+      },
+      {
+        "label": "Calendar Simple Native",
+        "month": "Oct",
+        "year": 2026,
+        "cat": "Library",
+        "desc": "The React Native version of Calendar Simple for iOS, Android and web, published to npm. Swipe paging, drag to move and resize events, dark mode, RTL and screen-reader support. Pure TypeScript with no native modules, so it works in Expo Go.",
+        "tags": ["npm", "React Native", "TypeScript", "Luxon"],
+        "img": "assets/projects/Calendar-Simple-Native.png",
+        "view": "https://jaganath-msj.github.io/CalendarSimple-Native/",
+        "code": "https://github.com/Jaganath-MSJ/CalendarSimple-Native",
+        "npm": "https://www.npmjs.com/package/calendar-simple-native"
+      },
+      {
+        "label": "Dinam",
+        "cat": "Mobile",
+        "status": "Testing",
+        "desc": "Private, offline Android app for daily routines, habits, water, medicine reminders and tasks, with home-screen widgets. No account, no ads and no internet permission.",
+        "tags": ["Kotlin", "Jetpack Compose", "Room"],
+        "img": "assets/projects/Dinam.png",
+        "code": "https://github.com/Jaganath-MSJ/Dinam"
+      },
+      {
+        "label": "Money Analysis",
+        "cat": "Web App",
+        "status": "In development",
+        "desc": "Web and mobile app for tracking personal expenses and income.",
+        "tags": ["React", "React Native", "NestJS", "PostgreSQL", "Prisma"]
+      },
+      {
+        "label": "ManageEase",
+        "month": "Aug",
+        "year": 2025,
+        "cat": "Web App",
+        "desc": "Full-stack task manager with JWT authentication, priorities and due dates, filtering, dashboard statistics and a responsive Tailwind interface.",
+        "tags": ["React", "TypeScript", "Express", "MongoDB", "Tailwind"],
+        "img": "assets/projects/Manage-Ease.png",
+        "view": "https://manage-ease.vercel.app",
+        "code": "https://github.com/Jaganath-MSJ/ManageEase"
       },
       {
         "label": "Social Media",
+        "month": "Aug",
         "year": 2023,
         "cat": "Web App",
         "desc": "Full-stack social platform with JWT-based authentication, protected routes, post creation and editing, profile management, and a follow graph — delivering a seamless experience across all authenticated workflows.",
@@ -80,33 +123,14 @@
       },
       {
         "label": "Happy Chat",
-        "year": 2022,
+        "month": "Jul",
+        "year": 2023,
         "cat": "Realtime",
-        "desc": "Real-time 1-to-1 chat app with end-to-end encryption, Socket.io-powered messaging, typing indicators, avatars, and message persistence.",
+        "desc": "Real-time 1-to-1 chat app with Socket.io-powered messaging, avatars, an emoji picker, and message persistence.",
         "tags": ["React", "Socket.io", "Express", "MongoDB"],
         "img": "assets/projects/Happy-Chat.png",
         "view": "https://happychat-app.netlify.app",
         "code": "https://github.com/Jaganath-MSJ/Happy-Chat-App"
-      },
-      {
-        "label": "Job Search",
-        "year": 2022,
-        "cat": "Web App",
-        "desc": "Job listings browser with filtering, search and saved roles.",
-        "tags": ["React", "Redux"],
-        "img": "assets/projects/Job-Search.png",
-        "view": "https://msj-job-search.netlify.app",
-        "code": "https://github.com/Jaganath-MSJ/Job-Search"
-      },
-      {
-        "label": "Weather App",
-        "year": 2022,
-        "cat": "Web App",
-        "desc": "City-based current & forecast weather using a public weather API.",
-        "tags": ["React", "REST API"],
-        "img": "assets/projects/Weather-App.png",
-        "view": "https://msj-weather-app.netlify.app",
-        "code": "https://github.com/Jaganath-MSJ/Weather-App"
       }
     ]
   },
@@ -126,12 +150,15 @@
       { "label": "CSS", "group": "Styling", "img": "assets/skills/css.png" },
       { "label": "Tailwind", "group": "Styling", "img": "assets/skills/tailwind.png" },
       { "label": "SASS", "group": "Styling", "img": "assets/skills/sass.png" },
-      { "label": "Redux", "group": "State", "img": "assets/skills/redux.png" },
+      { "label": "Redux Toolkit", "group": "State", "img": "assets/skills/redux.png" },
       { "label": "Zustand", "group": "State", "img": "assets/skills/zustand.png" },
       { "label": "Node.js", "group": "Backend", "img": "assets/skills/node-js.png" },
       { "label": "Express.js", "group": "Backend", "img": "assets/skills/express-js.png" },
+      { "label": "NestJS", "group": "Backend", "img": "assets/skills/nestjs.svg" },
+      { "label": "PostgreSQL", "group": "Database", "img": "assets/skills/postgresql.svg" },
+      { "label": "Prisma", "group": "Database", "img": "assets/skills/prisma.svg" },
       { "label": "MongoDB", "group": "Database", "img": "assets/skills/mongo-db.png" },
-      { "label": "My SQL", "group": "Database", "img": "assets/skills/my-sql.png" },
+      { "label": "MySQL", "group": "Database", "img": "assets/skills/my-sql.png" },
       { "label": "Git", "group": "Tooling", "img": "assets/skills/git.png" },
       { "label": "GitHub Actions", "group": "Tooling", "img": "assets/skills/github.png" }
     ]
@@ -182,14 +209,6 @@
         "from": "2017",
         "to": "2020",
         "type": "Diploma"
-      },
-      {
-        "kind": "edu",
-        "role": "SSLC — 10th Standard",
-        "org": "Sri Sarada Balamandir Boys Matric Hr Sec School, Salem",
-        "from": "2016",
-        "to": "2017",
-        "type": "School"
       }
     ]
   },
