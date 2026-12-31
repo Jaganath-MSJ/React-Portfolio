@@ -164,6 +164,14 @@
 .statusErr {
   color: var(--error);
 }
+.status a {
+  color: var(--accent-text);
+  text-decoration: underline;
+}
+.form [aria-disabled='true'] {
+  opacity: 0.6;
+  cursor: progress;
+}
 
 @media (max-width: 900px) {
   .grid {

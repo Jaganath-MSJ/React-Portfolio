@@ -4,7 +4,7 @@ My personal portfolio website — a single-page showcase of my projects, skills,
 
 🔗 **Live:** [jaganath-portfolio.netlify.app](https://jaganath-portfolio.netlify.app)
 
-[![Portfolio](./public/assets/Portfolio.png)](https://jaganath-portfolio.netlify.app)
+[![Portfolio](./public/assets/share/home.jpg)](https://jaganath-portfolio.netlify.app)
 
 ## About
 

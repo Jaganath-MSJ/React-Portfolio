@@ -3,6 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{{title}}</title>
     <meta name="description" content="{{description}}" />
@@ -27,11 +28,15 @@
     <meta property="og:title" content="{{title}}" />
     <meta property="og:description" content="{{description}}" />
     <meta property="og:url" content="{{url}}" />
-    <meta property="og:image" content="https://jaganath-portfolio.netlify.app/assets/Portfolio.png" />
+    <meta property="og:site_name" content="Jaganath M S" />
+    <meta property="og:image" content="https://jaganath-portfolio.netlify.app/assets/share/home.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="{{title}}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="{{title}}" />
     <meta name="twitter:description" content="{{description}}" />
-    <meta name="twitter:image" content="https://jaganath-portfolio.netlify.app/assets/Portfolio.png" />
+    <meta name="twitter:image" content="https://jaganath-portfolio.netlify.app/assets/share/home.jpg" />
 
     <!-- Structured data -->
     <script type="application/ld+json">
@@ -50,6 +55,15 @@
     </script>
   </head>
   <body>
+    <!-- Netlify finds the contact form here when it deploys, because the visible one
+         (ContactForm.tsx) is drawn by React. Field names must be the same in both. -->
+    <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input name="bot-field" />
+      <input name="subject" />
+      <input name="name" />
+      <input name="email" type="email" />
+      <textarea name="message"></textarea>
+    </form>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

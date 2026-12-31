@@ -59,12 +59,14 @@ src/
 - `timeline.items[].points` (optional string array) is rendered as bullets under the role; `grade` (optional) as a line under the school.
 - `stack.groups[]` holds the tools by type (`label` + `items[]`). `items[].invertOn` (`"dark"` | `"light"`) inverts a single-colour logo in the theme where it would be invisible.
 - Scroll-spy uses IntersectionObserver (`useScrollSpy`), not scroll math, and highlights nothing over the hero; section jumps offset by 80px for the fixed nav (`scrollToId`).
-- Contact form is mailto-only: on a valid submit it opens the visitor's mail client via `window.location.href = mailto:…` with a prefilled subject/body (`ContactForm.tsx`). The text stays in the form, because the page can't tell whether a mail app opened. The copyable contact cards in `Contact.tsx` cover visitors without a configured mail client.
+- Contact form posts to Netlify Forms (`ContactForm.tsx`, `fetch('/')`). Netlify only knows the form from the hidden copy in `index.html`, so keep the field names the same in both. It needs form detection and an email notification switched on in the Netlify dashboard. Without form handling (dev server, preview, detection off) the post gets a 404; the form then keeps the text and offers a prefilled `mailto:` link.
 - SVG icons: add the `.svg` file to `src/shared/icons/`, export it from `index.ts` with the `?react` suffix.
 - The `@` → `src` alias is set once, in `tsconfig.json` `paths`; Vite reads it from there. Global styles are imported first in `main.tsx` so CSS Modules can override them.
-- Page titles and descriptions live in `data.json` `pages`. `vite.plugins.ts` puts them into `index.html` (the `{{…}}` placeholders) and writes `projects.html` and `404.html` next to it; `usePageTitle` updates the tab on in-app navigation. JSON-LD and the share image stay in `index.html`.
+- Page titles and descriptions live in `data.json` `pages`. `vite.plugins.ts` puts them into `index.html` (the `{{…}}` placeholders) and writes `projects.html` and `404.html` next to it; `usePageTitle` updates the tab on in-app navigation. JSON-LD stays in `index.html`. The share image (`public/assets/share/home.jpg`, 1200×630) is set there too; use a new file name when it changes, because LinkedIn and WhatsApp keep old previews.
 - **Adding a page**: a route in `App.tsx`, an entry in `data.json` `pages`, an `emitFile` in `vite.plugins.ts`, a line in `public/_redirects` and one in `public/sitemap.xml`. Without them the address returns a 404.
 - The build adds a Content-Security-Policy to each page that allows only this site's own files. A new outside script, font, image or API has to be added in `vite.plugins.ts` first (the dev server doesn't apply the policy).
 - Images are WebP: project covers 1120×700, skill logos up to 96px. Replace the file under a new name when a change must show at once, since browsers keep these for a day.
 
 **Deployment**: Netlify — `dist/` is the deploy artifact. `public/_headers` sets security headers and caching (built files go to `/static` and are cached for good), `public/_redirects` maps `/projects`, and unknown addresses get `404.html` with a 404 status.
+
+Ideas and unfinished work are listed in `docs/BACKLOG.md` (not in git).

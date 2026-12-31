@@ -269,16 +269,21 @@
     "caption": "If you'd like to collaborate, ship something together, or just say hello — my inbox is open.",
     "introTitle": "Got a project in",
     "introAccent": "mind?",
-    "introText": "Drop a line and I'll get back within a day. For longer briefs, attach context to the email.",
+    "introText": "Drop a line and I'll get back within a day. For longer briefs or attachments, email me directly.",
     "emailLabel": "Email",
     "locationLabel": "Location",
-    "formHint": "Pressing Send opens your mail client with this message.",
-    "formSent": "Your mail app should open now. If it doesn't open, copy your message and email me.",
+    "formHint": "I'll reply to the email address you enter.",
+    "formSent": "Message sent. Thank you, I'll get back to you soon.",
+    "formFailed": "Your message wasn't sent. Try again, or",
+    "formFallback": "send it from your mail app.",
     "nameLabel": "Your name",
     "namePlaceholder": "Jane Doe",
+    "replyLabel": "Your email",
+    "replyPlaceholder": "jane@example.com",
     "messageLabel": "Message",
     "messagePlaceholder": "What are we building?",
-    "submit": "Send message"
+    "submit": "Send message",
+    "sending": "Sending…"
   },
 
   "footer": {
