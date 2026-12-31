@@ -68,6 +68,34 @@
   margin-top: var(--space-xs);
 }
 
+.grade {
+  color: var(--heading);
+  margin-top: var(--space-xs);
+}
+
+.points {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin-top: var(--space-md);
+  max-width: 60ch;
+  text-wrap: pretty;
+}
+.points li {
+  position: relative;
+  padding-left: var(--space-base);
+}
+.points li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 5px;
+  height: 5px;
+  border-radius: var(--radius-full);
+  background: var(--accent);
+}
+
 .badge {
   font-size: 13px;
   font-weight: 500;
@@ -92,5 +120,6 @@
   }
   .badge {
     justify-self: start;
+    margin-top: var(--space-xs);
   }
 }

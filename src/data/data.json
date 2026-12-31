@@ -3,10 +3,9 @@
     "nameInc": "Jaganath M S",
     "name": "Jaganath",
     "email": "jagan.msjc@gmail.com",
-    "phone": "+91 9385304351",
     "place": "Tamil Nadu, India",
     "resume": "assets/Resume.pdf",
-    "img": "assets/Photo.jpg",
+    "img": "assets/Photo.webp",
     "linkedInLink": "https://www.linkedin.com/in/jaganathms",
     "githubLink": "https://github.com/Jaganath-MSJ"
   },
@@ -35,15 +34,15 @@
     "label": "01 — About",
     "title": "Frontend, full-stack",
     "accent": "& mobile.",
-    "caption": "EEE graduate by training, web and mobile developer by trade. I gravitate to the seam where visual design meets the code that actually runs it.",
+    "caption": "I work mainly on the frontend, and I build the backend or the mobile app when a project needs it.",
     "leadAccent": "Frontend Engineer",
     "leadTail": "shipping React + TypeScript at Workhall.",
-    "blurb": "Electrical & Electronics Engineering graduate turned web and mobile developer. I build accessible, performant interfaces — currently shipping React + TypeScript products at Workhall.",
-    "blurb2": "3+ years building scalable web and mobile apps with React, React Native, TypeScript, Redux, and Node. I've cut load times by 20%, boosted team efficiency by 40%, and maintain two open-source calendar libraries. Always open to interesting collaborations.",
+    "blurb": "I studied Electrical & Electronics Engineering, then moved into software. At Workhall I've worked on the App/Dashboard Builder and published a React Native toolkit that several apps share.",
+    "blurb2": "Outside work I maintain two open-source calendar libraries, one for React and one for React Native, and build my own web and Android apps.",
     "stats": [
-      { "num": "3+", "lbl": "Years Building" },
-      { "num": "7", "lbl": "Featured Projects" },
-      { "num": "20", "lbl": "Tooling Stack" }
+      { "num": "3+", "lbl": "Years at Workhall" },
+      { "num": "2", "lbl": "Open-source libraries" },
+      { "num": "5", "lbl": "Live demos" }
     ]
   },
 
@@ -93,18 +92,11 @@
         "code": "https://github.com/Jaganath-MSJ/Dinam"
       },
       {
-        "label": "Money Analysis",
-        "cat": "Web App",
-        "status": "In development",
-        "desc": "Web and mobile app for tracking personal expenses and income.",
-        "tags": ["React", "React Native", "NestJS", "PostgreSQL", "Prisma"]
-      },
-      {
         "label": "ManageEase",
         "month": "Aug",
         "year": 2025,
         "cat": "Web App",
-        "desc": "Full-stack task manager with JWT authentication, priorities and due dates, filtering, dashboard statistics and a responsive Tailwind interface.",
+        "desc": "Full-stack task manager with JWT authentication, priorities and due dates, filtering, dashboard statistics and a responsive Tailwind interface. Built with AI-assisted tools.",
         "tags": ["React", "TypeScript", "Express", "MongoDB", "Tailwind"],
         "img": "assets/projects/Manage-Ease.png",
         "view": "https://manage-ease.vercel.app",
@@ -115,7 +107,7 @@
         "month": "Aug",
         "year": 2023,
         "cat": "Web App",
-        "desc": "Full-stack social platform with JWT-based authentication, protected routes, post creation and editing, profile management, and a follow graph — delivering a seamless experience across all authenticated workflows.",
+        "desc": "Full-stack social app with posts, comments, likes and reposts. Uses JWT access and refresh tokens, protected routes, user roles and account deactivation.",
         "tags": ["React", "Redux", "Node.js", "MongoDB", "JWT"],
         "img": "assets/projects/Social-Media.png",
         "view": "https://msj-social-media.netlify.app",
@@ -131,6 +123,13 @@
         "img": "assets/projects/Happy-Chat.png",
         "view": "https://happychat-app.netlify.app",
         "code": "https://github.com/Jaganath-MSJ/Happy-Chat-App"
+      },
+      {
+        "label": "Money Analysis",
+        "cat": "Web App",
+        "status": "In development",
+        "desc": "Web and mobile app for tracking personal expenses and income.",
+        "tags": ["React", "React Native", "NestJS", "PostgreSQL", "Prisma"]
       }
     ]
   },
@@ -139,28 +138,48 @@
     "label": "03 — Stack",
     "title": "Tools I",
     "accent": "reach for.",
-    "caption": "The day-to-day toolkit — components I've shipped in production, plus the systems I lean on around them.",
-    "items": [
-      { "label": "React", "group": "Frontend", "img": "assets/skills/react.png" },
-      { "label": "React Native", "group": "Frontend", "img": "assets/skills/react.png" },
-      { "label": "Next.js", "group": "Frontend", "img": "assets/skills/next-js.png" },
-      { "label": "TypeScript", "group": "Language", "img": "assets/skills/typescript.png" },
-      { "label": "JavaScript", "group": "Language", "img": "assets/skills/java-script.png" },
-      { "label": "HTML", "group": "Markup", "img": "assets/skills/html.png" },
-      { "label": "CSS", "group": "Styling", "img": "assets/skills/css.png" },
-      { "label": "Tailwind", "group": "Styling", "img": "assets/skills/tailwind.png" },
-      { "label": "SASS", "group": "Styling", "img": "assets/skills/sass.png" },
-      { "label": "Redux Toolkit", "group": "State", "img": "assets/skills/redux.png" },
-      { "label": "Zustand", "group": "State", "img": "assets/skills/zustand.png" },
-      { "label": "Node.js", "group": "Backend", "img": "assets/skills/node-js.png" },
-      { "label": "Express.js", "group": "Backend", "img": "assets/skills/express-js.png" },
-      { "label": "NestJS", "group": "Backend", "img": "assets/skills/nestjs.svg" },
-      { "label": "PostgreSQL", "group": "Database", "img": "assets/skills/postgresql.svg" },
-      { "label": "Prisma", "group": "Database", "img": "assets/skills/prisma.svg" },
-      { "label": "MongoDB", "group": "Database", "img": "assets/skills/mongo-db.png" },
-      { "label": "MySQL", "group": "Database", "img": "assets/skills/my-sql.png" },
-      { "label": "Git", "group": "Tooling", "img": "assets/skills/git.png" },
-      { "label": "GitHub Actions", "group": "Tooling", "img": "assets/skills/github.png" }
+    "caption": "What I use at work and in my own projects.",
+    "groups": [
+      {
+        "label": "Frontend & mobile",
+        "items": [
+          { "label": "React", "img": "assets/skills/react.png" },
+          { "label": "React Native", "img": "assets/skills/react.png" },
+          { "label": "Next.js", "img": "assets/skills/next-js.png" },
+          { "label": "TypeScript", "img": "assets/skills/typescript.png" },
+          { "label": "Redux Toolkit", "img": "assets/skills/redux.png" },
+          { "label": "Zustand", "img": "assets/skills/zustand.png", "invertOn": "dark" },
+          { "label": "Tailwind CSS", "img": "assets/skills/tailwind.png" },
+          { "label": "Sass", "img": "assets/skills/sass.png" }
+        ]
+      },
+      {
+        "label": "Backend",
+        "items": [
+          { "label": "Node.js", "img": "assets/skills/node-js.svg" },
+          { "label": "Express.js", "img": "assets/skills/express-js.png", "invertOn": "dark" },
+          { "label": "NestJS", "img": "assets/skills/nestjs.svg" }
+        ]
+      },
+      {
+        "label": "Databases",
+        "items": [
+          { "label": "PostgreSQL", "img": "assets/skills/postgresql.svg" },
+          { "label": "MongoDB", "img": "assets/skills/mongo-db.png" },
+          { "label": "MySQL", "img": "assets/skills/my-sql.svg" },
+          { "label": "Prisma", "img": "assets/skills/prisma.svg" }
+        ]
+      },
+      {
+        "label": "Build, testing & CI",
+        "items": [
+          { "label": "Vite", "img": "assets/skills/vite.svg" },
+          { "label": "Webpack", "img": "assets/skills/webpack.svg" },
+          { "label": "Vitest", "img": "assets/skills/vitest.svg" },
+          { "label": "Playwright", "img": "assets/skills/playwright.svg" },
+          { "label": "GitHub Actions", "img": "assets/skills/github.png", "invertOn": "light" }
+        ]
+      }
     ]
   },
 
@@ -176,7 +195,13 @@
         "org": "Workhall",
         "from": "Sep 2023",
         "to": null,
-        "type": "Full-time"
+        "type": "Full-time",
+        "points": [
+          "Designed and published a reusable React Native toolkit in TypeScript, an npm package shared across several apps.",
+          "Developed the App/Dashboard Builder, improving both User Mode and App Mode for 1,000+ users.",
+          "Built real-time page filtering that makes reports easier to use.",
+          "Cut load times by refactoring code and tuning performance."
+        ]
       },
       {
         "kind": "work",
@@ -184,7 +209,11 @@
         "org": "WNS-Vuram",
         "from": "Oct 2022",
         "to": "May 2023",
-        "type": "Internship"
+        "type": "Internship",
+        "points": [
+          "Worked on business process management projects in Appian, including requirement analysis.",
+          "Built user interfaces for those projects."
+        ]
       },
       {
         "kind": "work",
@@ -192,7 +221,10 @@
         "org": "The Sparks Foundation",
         "from": "Jan 2022",
         "to": "Feb 2022",
-        "type": "Internship"
+        "type": "Internship",
+        "points": [
+          "Built responsive web projects with HTML, CSS and JavaScript."
+        ]
       },
       {
         "kind": "edu",
@@ -200,7 +232,8 @@
         "org": "Sri Krishna College of Engineering and Technology, Coimbatore",
         "from": "2020",
         "to": "2023",
-        "type": "Bachelor's"
+        "type": "Bachelor's",
+        "grade": "CGPA: 8.74"
       },
       {
         "kind": "edu",
@@ -208,7 +241,8 @@
         "org": "Thiagarajar Polytechnic College, Salem",
         "from": "2017",
         "to": "2020",
-        "type": "Diploma"
+        "type": "Diploma",
+        "grade": "Percentage: 90.36%"
       }
     ]
   },
@@ -222,7 +256,6 @@
     "introAccent": "mind?",
     "introText": "Drop a line and I'll get back within a day. For longer briefs, attach context to the email.",
     "emailLabel": "Email",
-    "phoneLabel": "Phone",
     "locationLabel": "Location",
     "formHint": "Pressing Send opens your mail client with this message.",
     "nameLabel": "Your name",
@@ -233,8 +266,6 @@
   },
 
   "footer": {
-    "title": "Let's work",
-    "accent": "together.",
     "colophon": "Built with React"
   },
 

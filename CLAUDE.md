@@ -47,13 +47,15 @@ src/
 - All tokens live in `src/shared/styles/tokens.css` as CSS custom properties: colors (`--bg`, `--surface`, `--border`, `--muted`, `--text`, `--heading`, `--accent`), spacing (`--space-xs`…`--space-5xl`), radii, shadows/glows, transitions, layout (`--shell-max`, `--nav-h`). **Always use tokens, never hard-coded values.**
 - **Theming**: dark is `:root` default; light theme overrides under `[data-theme="light"]` (set on `<html>` by `useTheme`, persisted to localStorage `portfolio-theme`, defaults to OS preference).
 - Font: Space Grotesk (Google Fonts, loaded in index.html). Type scale: hero 72px/700, section h2 48px/700, card h3 24px/600, body 16px/400, labels 13px/500.
-- Global utility classes from `base.css` usable in any component: `.shell` (1100px container), `.btn`/`.btn-primary`/`.btn-ghost`, `.icon-btn`, `.card`, `.reveal`.
+- Global utility classes from `base.css` usable in any component: `.shell` (1100px container), `.btn`/`.btn-primary`/`.btn-ghost`, `.icon-btn`, `.card`, `.card-interactive` (hover lift, only for cards that contain a link), `.reveal`.
 - Component styles are CSS Modules (`*.module.css`) colocated with their component; compose with global classes (e.g. `className={`card ${styles.row}`}`).
 - Breakpoints: 980 / 900 / 720 / 600 / 480 px.
 
 ## Key implementation details
 
 - **data.json is the single source of truth** for all portfolio content. `timeline[]` merges work + education entries (`kind: "work" | "edu"`; `to: null` = current). Projects carry `cat`/`desc`/`tags` (`cat` drives the filter chips); `year`, `month` (e.g. `"Nov"`, shown only with `year`), `status`, `img`, `view`, `code` and `npm` are optional (`ProjectCard` hides missing links and shows a name tile when there is no image).
+- `timeline.items[].points` (optional string array) is rendered as bullets under the role; `grade` (optional) as a line under the school.
+- `stack.groups[]` holds the tools by type (`label` + `items[]`). `items[].invertOn` (`"dark"` | `"light"`) inverts a single-colour logo in the theme where it would be invisible.
 - Scroll-spy uses IntersectionObserver (`useScrollSpy`), not scroll math; section jumps offset by 80px for the fixed nav (`scrollToId`).
 - Contact form is mailto-only: on a valid submit it opens the visitor's mail client via `window.location.href = mailto:…` with a prefilled subject/body (`ContactForm.tsx`). The copyable contact cards in `Contact.tsx` cover visitors without a configured mail client.
 - SVG icons: add the `.svg` file to `src/shared/icons/`, export it from `index.ts` with the `?react` suffix.

@@ -4,23 +4,15 @@
   gap: var(--space-2xl);
   align-items: start;
 }
-
-.portrait {
-  position: relative;
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border);
-  background: var(--surface);
+.grid h3 {
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--heading);
 }
-.portrait img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: var(--transition-smooth);
-}
-.portrait:hover img {
-  transform: scale(1.02);
+.accent {
+  color: var(--accent);
 }
 
 .body {
@@ -28,29 +20,19 @@
   flex-direction: column;
   gap: var(--space-base);
 }
-.body h3 {
-  font-size: 24px;
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-  color: var(--heading);
-  margin-bottom: var(--space-sm);
-}
-.accent {
-  color: var(--accent);
-}
 .body p {
   font-size: 16px;
   font-weight: 400;
   line-height: 1.6;
   color: var(--text);
+  text-wrap: pretty;
 }
 
 .stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: var(--space-md);
-  margin-top: var(--space-md);
+  margin-top: var(--space-2xl);
 }
 .statCard {
   display: flex;
@@ -74,6 +56,10 @@
 @media (max-width: 900px) {
   .grid {
     grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+  .grid h3 {
+    font-size: 24px;
   }
 }
 @media (max-width: 600px) {

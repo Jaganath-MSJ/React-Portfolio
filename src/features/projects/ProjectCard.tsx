@@ -36,7 +36,7 @@ export function ProjectCard({
 
   return (
     <li
-      className={`card ${animate ? 'reveal' : ''} ${styles.projectCard}`}
+      className={`card ${mediaHref ? 'card-interactive' : ''} ${animate ? 'reveal' : ''} ${styles.projectCard}`}
       style={{ '--i': index } as CSSProperties}
     >
       {mediaHref ? (

@@ -114,6 +114,16 @@ address {
   background: var(--muted);
 }
 
+/* keeps the footer at the bottom on short pages */
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+main {
+  flex: 1;
+}
+
 /* ---------- Shell ---------- */
 .shell {
   width: 100%;
@@ -212,7 +222,7 @@ section {
   padding: var(--space-lg);
   transition: var(--transition);
 }
-.card:hover {
+.card-interactive:hover {
   border-color: var(--accent-border);
   box-shadow: var(--glow-sm);
   transform: translateY(-2px);
