@@ -15,10 +15,12 @@ export function ContactForm() {
   const { showToast } = useUi();
   const [form, setForm] = useState<FormState>(EMPTY);
   const [err, setErr] = useState('');
+  const [sent, setSent] = useState(false);
 
   function change(e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
     const { name, value } = e.target;
     setForm((p) => ({ ...p, [name]: value }));
+    setSent(false);
   }
 
   function mailtoHref() {
@@ -34,7 +36,8 @@ export function ContactForm() {
     setErr('');
     window.location.href = mailtoHref();
     showToast('Opening your mail client…');
-    setForm(EMPTY);
+    // keep the text: the page can't tell whether a mail app really opened
+    setSent(true);
   }
 
   const cc = data.contact;
@@ -62,7 +65,7 @@ export function ContactForm() {
         />
       </div>
       <div className={styles.formFooter}>
-        <p className={`${styles.status} ${err ? styles.statusErr : ''}`}>{err || cc.formHint}</p>
+        <p className={`${styles.status} ${err ? styles.statusErr : ''}`}>{err || (sent ? cc.formSent : cc.formHint)}</p>
         <button type="submit" className="btn btn-primary">
           {cc.submit} <IcSend width={14} height={14} />
         </button>

@@ -46,10 +46,9 @@
 }
 .sep {
   margin: 0 6px;
-  opacity: 0.6;
 }
 .now {
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: 600;
 }
 
@@ -108,7 +107,7 @@
   white-space: nowrap;
 }
 .live {
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: var(--accent-border);
   background: var(--glow);
 }

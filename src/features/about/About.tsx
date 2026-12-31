@@ -21,7 +21,7 @@ function StatNumber({ value, active }: { value: string; active: boolean }) {
 
 export function About() {
   const ref = useReveal();
-  const stats = useInView<HTMLDListElement>();
+  const { ref: statsRef, inView: statsInView } = useInView<HTMLDListElement>();
 
   return (
     <section id="About" aria-label="About">
@@ -42,10 +42,10 @@ export function About() {
             <p>{data.about.blurb2}</p>
           </div>
         </div>
-        <dl className={`reveal ${styles.stats}`} style={{ '--i': 2 } as CSSProperties} ref={stats.ref}>
+        <dl className={`reveal ${styles.stats}`} style={{ '--i': 2 } as CSSProperties} ref={statsRef}>
           {data.about.stats.map((s) => (
             <div className={`card ${styles.statCard}`} key={s.lbl}>
-              <StatNumber value={s.num} active={stats.inView} />
+              <StatNumber value={s.num} active={statsInView} />
               <dd className={styles.statLbl}>{s.lbl}</dd>
             </div>
           ))}

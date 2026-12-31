@@ -1,15 +1,11 @@
 import type { CSSProperties } from 'react';
 import data from '@/data/data.json';
+import type { StackGroup } from '@/data/schema';
 import { SectionHead } from '@/shared/ui/SectionHead';
 import { useReveal } from '@/shared/hooks/useReveal';
 import styles from './Stack.module.css';
 
-interface StackGroup {
-  label: string;
-  items: { label: string; img: string; invertOn?: string }[];
-}
-
-const GROUPS: StackGroup[] = data.stack.groups;
+const GROUPS = data.stack.groups as StackGroup[];
 
 export function Stack() {
   const ref = useReveal();

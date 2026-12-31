@@ -1,20 +1,7 @@
 import type { CSSProperties } from 'react';
+import type { Project } from '@/data/schema';
 import { IcArrowUR } from '@/shared/icons';
 import styles from './Projects.module.css';
-
-export interface Project {
-  label: string;
-  month?: string;
-  year?: number;
-  cat: string;
-  desc: string;
-  tags: string[];
-  status?: string;
-  img?: string;
-  view?: string;
-  code?: string;
-  npm?: string;
-}
 
 export function ProjectCard({
   project,

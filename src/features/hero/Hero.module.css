@@ -63,7 +63,7 @@
   display: block;
 }
 .rotator {
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: 600;
   display: inline-block;
   min-width: 1ch;

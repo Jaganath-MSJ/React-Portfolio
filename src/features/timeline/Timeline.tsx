@@ -1,21 +1,11 @@
 import { useMemo, useState, type CSSProperties } from 'react';
 import data from '@/data/data.json';
+import type { TimelineItem } from '@/data/schema';
 import { SectionHead } from '@/shared/ui/SectionHead';
 import { useReveal } from '@/shared/hooks/useReveal';
 import styles from './Timeline.module.css';
 
-interface TimelineItem {
-  kind: string;
-  role: string;
-  org: string;
-  from: string;
-  to: string | null;
-  type: string;
-  points?: string[];
-  grade?: string;
-}
-
-const ITEMS: TimelineItem[] = data.timeline.items;
+const ITEMS = data.timeline.items as TimelineItem[];
 
 const TABS = [
   { id: 'all', label: 'All' },

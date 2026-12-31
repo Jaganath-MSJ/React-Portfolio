@@ -4,38 +4,34 @@
     <meta charset="utf-8" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Jaganath M S — Frontend Engineer · Portfolio</title>
-    <meta
-      name="description"
-      content="Portfolio of Jaganath M S — frontend engineer shipping React + TypeScript products at Workhall, and maintainer of the calendar-simple libraries for React and React Native."
-    />
-    <link rel="canonical" href="https://jaganath-portfolio.netlify.app/" />
+    <title>{{title}}</title>
+    <meta name="description" content="{{description}}" />
+    <link rel="canonical" href="{{url}}" />
     <meta name="theme-color" content="#0a0a0a" />
+    <script>
+      // Sets the theme before anything is drawn, so nobody sees a flash of the other one.
+      (function () {
+        var theme;
+        try {
+          theme = localStorage.getItem('portfolio-theme');
+        } catch (e) {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
 
     <!-- Open Graph / Twitter -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Jaganath M S — Frontend Engineer" />
-    <meta
-      property="og:description"
-      content="Frontend engineer shipping React + TypeScript products at Workhall. Maintainer of calendar-simple for React and React Native."
-    />
-    <meta property="og:url" content="https://jaganath-portfolio.netlify.app/" />
+    <meta property="og:title" content="{{title}}" />
+    <meta property="og:description" content="{{description}}" />
+    <meta property="og:url" content="{{url}}" />
     <meta property="og:image" content="https://jaganath-portfolio.netlify.app/assets/Portfolio.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Jaganath M S — Frontend Engineer" />
-    <meta
-      name="twitter:description"
-      content="Frontend engineer shipping React + TypeScript products at Workhall. Maintainer of calendar-simple for React and React Native."
-    />
+    <meta name="twitter:title" content="{{title}}" />
+    <meta name="twitter:description" content="{{description}}" />
     <meta name="twitter:image" content="https://jaganath-portfolio.netlify.app/assets/Portfolio.png" />
-
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
 
     <!-- Structured data -->
     <script type="application/ld+json">

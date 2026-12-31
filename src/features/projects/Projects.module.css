@@ -30,7 +30,6 @@
 }
 .count {
   margin-left: var(--space-sm);
-  opacity: 0.7;
   font-weight: 400;
 }
 
@@ -99,7 +98,7 @@
   color: var(--text);
 }
 .status {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .metaDot {
   width: 3px;

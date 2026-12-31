@@ -22,8 +22,8 @@
   grid-template-columns: repeat(3, 1fr);
   gap: var(--space-md);
 }
-/* two classes so this padding wins over the global .card */
-.grid .skillCard {
+
+.skillCard {
   display: flex;
   align-items: center;
   gap: var(--space-md);
@@ -78,7 +78,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-sm);
   }
-  .grid .skillCard {
+  .skillCard {
     gap: var(--space-sm);
     padding: var(--space-md);
   }

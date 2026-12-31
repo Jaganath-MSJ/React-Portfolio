@@ -4,10 +4,25 @@
     "name": "Jaganath",
     "email": "jagan.msjc@gmail.com",
     "place": "Tamil Nadu, India",
-    "resume": "assets/Resume.pdf",
-    "img": "assets/Photo.webp",
+    "resume": "/assets/Resume.pdf",
+    "img": "/assets/Photo.webp",
     "linkedInLink": "https://www.linkedin.com/in/jaganathms",
     "githubLink": "https://github.com/Jaganath-MSJ"
+  },
+
+  "pages": {
+    "home": {
+      "title": "Jaganath M S — Frontend Engineer · Portfolio",
+      "description": "Portfolio of Jaganath M S — frontend engineer shipping React + TypeScript products at Workhall, and maintainer of the calendar-simple libraries for React and React Native."
+    },
+    "projects": {
+      "title": "Projects — Jaganath M S",
+      "description": "Side projects by Jaganath M S: open-source calendar libraries for React and React Native, an offline Android app, and full-stack web apps."
+    },
+    "notFound": {
+      "title": "Page not found — Jaganath M S",
+      "description": "This page doesn't exist."
+    }
   },
 
   "nav": {
@@ -65,7 +80,7 @@
         "cat": "Library",
         "desc": "Production-grade React calendar library published to npm. Features Month, Week, Day, Schedule and Custom Days views, drag and resize, RFC 5545 recurring events, touch swipe, ARIA accessibility, keyboard navigation, dark mode, RTL, and i18n via Luxon.",
         "tags": ["npm", "React", "TypeScript", "Luxon"],
-        "img": "assets/projects/Calendar-Simple.png",
+        "img": "/assets/projects/Calendar-Simple.webp",
         "view": "https://jaganath-msj.github.io/CalendarSimple/",
         "code": "https://github.com/Jaganath-MSJ/CalendarSimple",
         "npm": "https://www.npmjs.com/package/calendar-simple"
@@ -77,7 +92,7 @@
         "cat": "Library",
         "desc": "The React Native version of Calendar Simple for iOS, Android and web, published to npm. Swipe paging, drag to move and resize events, dark mode, RTL and screen-reader support. Pure TypeScript with no native modules, so it works in Expo Go.",
         "tags": ["npm", "React Native", "TypeScript", "Luxon"],
-        "img": "assets/projects/Calendar-Simple-Native.png",
+        "img": "/assets/projects/Calendar-Simple-Native.webp",
         "view": "https://jaganath-msj.github.io/CalendarSimple-Native/",
         "code": "https://github.com/Jaganath-MSJ/CalendarSimple-Native",
         "npm": "https://www.npmjs.com/package/calendar-simple-native"
@@ -88,7 +103,7 @@
         "status": "Testing",
         "desc": "Private, offline Android app for daily routines, habits, water, medicine reminders and tasks, with home-screen widgets. No account, no ads and no internet permission.",
         "tags": ["Kotlin", "Jetpack Compose", "Room"],
-        "img": "assets/projects/Dinam.png",
+        "img": "/assets/projects/Dinam.webp",
         "code": "https://github.com/Jaganath-MSJ/Dinam"
       },
       {
@@ -98,7 +113,7 @@
         "cat": "Web App",
         "desc": "Full-stack task manager with JWT authentication, priorities and due dates, filtering, dashboard statistics and a responsive Tailwind interface. Built with AI-assisted tools.",
         "tags": ["React", "TypeScript", "Express", "MongoDB", "Tailwind"],
-        "img": "assets/projects/Manage-Ease.png",
+        "img": "/assets/projects/Manage-Ease.webp",
         "view": "https://manage-ease.vercel.app",
         "code": "https://github.com/Jaganath-MSJ/ManageEase"
       },
@@ -109,7 +124,7 @@
         "cat": "Web App",
         "desc": "Full-stack social app with posts, comments, likes and reposts. Uses JWT access and refresh tokens, protected routes, user roles and account deactivation.",
         "tags": ["React", "Redux", "Node.js", "MongoDB", "JWT"],
-        "img": "assets/projects/Social-Media.png",
+        "img": "/assets/projects/Social-Media.webp",
         "view": "https://msj-social-media.netlify.app",
         "code": "https://github.com/Jaganath-MSJ/Social-Media"
       },
@@ -120,7 +135,7 @@
         "cat": "Realtime",
         "desc": "Real-time 1-to-1 chat app with Socket.io-powered messaging, avatars, an emoji picker, and message persistence.",
         "tags": ["React", "Socket.io", "Express", "MongoDB"],
-        "img": "assets/projects/Happy-Chat.png",
+        "img": "/assets/projects/Happy-Chat.webp",
         "view": "https://happychat-app.netlify.app",
         "code": "https://github.com/Jaganath-MSJ/Happy-Chat-App"
       },
@@ -143,41 +158,41 @@
       {
         "label": "Frontend & mobile",
         "items": [
-          { "label": "React", "img": "assets/skills/react.png" },
-          { "label": "React Native", "img": "assets/skills/react.png" },
-          { "label": "Next.js", "img": "assets/skills/next-js.png" },
-          { "label": "TypeScript", "img": "assets/skills/typescript.png" },
-          { "label": "Redux Toolkit", "img": "assets/skills/redux.png" },
-          { "label": "Zustand", "img": "assets/skills/zustand.png", "invertOn": "dark" },
-          { "label": "Tailwind CSS", "img": "assets/skills/tailwind.png" },
-          { "label": "Sass", "img": "assets/skills/sass.png" }
+          { "label": "React", "img": "/assets/skills/react.webp" },
+          { "label": "React Native", "img": "/assets/skills/react.webp" },
+          { "label": "Next.js", "img": "/assets/skills/next-js.webp" },
+          { "label": "TypeScript", "img": "/assets/skills/typescript.webp" },
+          { "label": "Redux Toolkit", "img": "/assets/skills/redux.webp" },
+          { "label": "Zustand", "img": "/assets/skills/zustand.webp", "invertOn": "dark" },
+          { "label": "Tailwind CSS", "img": "/assets/skills/tailwind.webp" },
+          { "label": "Sass", "img": "/assets/skills/sass.webp" }
         ]
       },
       {
         "label": "Backend",
         "items": [
-          { "label": "Node.js", "img": "assets/skills/node-js.svg" },
-          { "label": "Express.js", "img": "assets/skills/express-js.png", "invertOn": "dark" },
-          { "label": "NestJS", "img": "assets/skills/nestjs.svg" }
+          { "label": "Node.js", "img": "/assets/skills/node-js.svg" },
+          { "label": "Express.js", "img": "/assets/skills/express-js.webp", "invertOn": "dark" },
+          { "label": "NestJS", "img": "/assets/skills/nestjs.svg" }
         ]
       },
       {
         "label": "Databases",
         "items": [
-          { "label": "PostgreSQL", "img": "assets/skills/postgresql.svg" },
-          { "label": "MongoDB", "img": "assets/skills/mongo-db.png" },
-          { "label": "MySQL", "img": "assets/skills/my-sql.svg" },
-          { "label": "Prisma", "img": "assets/skills/prisma.svg" }
+          { "label": "PostgreSQL", "img": "/assets/skills/postgresql.svg" },
+          { "label": "MongoDB", "img": "/assets/skills/mongo-db.webp" },
+          { "label": "MySQL", "img": "/assets/skills/my-sql.svg" },
+          { "label": "Prisma", "img": "/assets/skills/prisma.svg" }
         ]
       },
       {
         "label": "Build, testing & CI",
         "items": [
-          { "label": "Vite", "img": "assets/skills/vite.svg" },
-          { "label": "Webpack", "img": "assets/skills/webpack.svg" },
-          { "label": "Vitest", "img": "assets/skills/vitest.svg" },
-          { "label": "Playwright", "img": "assets/skills/playwright.svg" },
-          { "label": "GitHub Actions", "img": "assets/skills/github.png", "invertOn": "light" }
+          { "label": "Vite", "img": "/assets/skills/vite.svg" },
+          { "label": "Webpack", "img": "/assets/skills/webpack.svg" },
+          { "label": "Vitest", "img": "/assets/skills/vitest.svg" },
+          { "label": "Playwright", "img": "/assets/skills/playwright.svg" },
+          { "label": "GitHub Actions", "img": "/assets/skills/github.webp", "invertOn": "light" }
         ]
       }
     ]
@@ -258,6 +273,7 @@
     "emailLabel": "Email",
     "locationLabel": "Location",
     "formHint": "Pressing Send opens your mail client with this message.",
+    "formSent": "Your mail app should open now. If it doesn't open, copy your message and email me.",
     "nameLabel": "Your name",
     "namePlaceholder": "Jane Doe",
     "messageLabel": "Message",

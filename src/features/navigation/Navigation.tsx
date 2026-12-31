@@ -16,7 +16,7 @@ export function Navigation() {
   const location = useLocation();
 
   const ids = useMemo(() => NAV.map((n) => n.id), []);
-  const active = useScrollSpy(ids);
+  const active = useScrollSpy(ids, location.pathname);
   const onMainPage = location.pathname === '/';
 
   const jump = (id: string, behavior: ScrollBehavior = 'smooth') => {
@@ -51,6 +51,7 @@ export function Navigation() {
                   jump(n.id);
                 }}
                 className={`${styles.link} ${onMainPage && active === n.id ? styles.active : ''}`}
+                aria-current={onMainPage && active === n.id ? true : undefined}
               >
                 {n.label}
               </a>

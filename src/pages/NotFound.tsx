@@ -1,9 +1,11 @@
 import { Link } from 'react-router-dom';
 import data from '@/data/data.json';
+import { usePageTitle } from '@/shared/hooks/usePageTitle';
 import { IcArrowRight } from '@/shared/icons';
 import styles from './NotFound.module.css';
 
 export function NotFound() {
+  usePageTitle('notFound');
   return (
     <section className={styles.wrap} aria-label="Page not found">
       <div className="shell">

@@ -31,8 +31,10 @@ export function Contact() {
               {cards.map((c) => (
                 <li className={`card ${styles.card}`} key={c.key}>
                   <span className={styles.ico}>{c.icon}</span>
-                  <span className={styles.lbl}>{c.lbl}</span>
-                  <span className={styles.val}>{c.val}</span>
+                  <span className={styles.text}>
+                    <span className={styles.lbl}>{c.lbl}</span>
+                    <span className={styles.val}>{c.val}</span>
+                  </span>
                   <button
                     type="button"
                     className={`${styles.copyBtn} ${copiedKey === c.key ? styles.copied : ''}`}
@@ -41,11 +43,11 @@ export function Contact() {
                   >
                     {copiedKey === c.key ? (
                       <>
-                        <IcCheck width={12} height={12} /> Copied
+                        <IcCheck width={12} height={12} /> <span className={styles.copyText}>Copied</span>
                       </>
                     ) : (
                       <>
-                        <IcCopy width={12} height={12} /> Copy
+                        <IcCopy width={12} height={12} /> <span className={styles.copyText}>Copy</span>
                       </>
                     )}
                   </button>

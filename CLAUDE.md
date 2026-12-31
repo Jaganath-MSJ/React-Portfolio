@@ -12,7 +12,7 @@ npm run preview    # Serve the built dist/ locally
 npm run server     # Clean dist/, build, then preview (Windows only — uses rmdir)
 ```
 
-No test runner and no lint script are configured.
+No test runner and no linter, by choice: the build is the check. It typechecks and validates `data.json`, and `.github/workflows/ci.yml` runs it on every pull request and on pushes to `main`.
 
 ## Architecture
 
@@ -28,11 +28,12 @@ src/
 │                   # Each = Component.tsx + Component.module.css, colocated
 ├── shared/
 │   ├── ui/         # SectionHead, Toast, ScrollProgress (cross-feature primitives)
-│   ├── hooks/      # useTheme, useScrollSpy, useReveal, useInView, useCountUp, useToast, useClipboard
+│   ├── hooks/      # useTheme, useScrollSpy, useRouteScroll, useReveal, useInView, useCountUp, useToast, useClipboard
 │   ├── icons/      # .svg files imported via vite-plugin-svgr (?react), barrel in index.ts
 │   ├── lib/        # scrollToId (80px nav offset)
 │   └── styles/     # tokens.css (design tokens, both themes) + base.css (reset, .shell, .btn, .card)
-├── data/           # data.json (ALL portfolio content) + nav.ts (section list)
+├── data/           # data.json (ALL portfolio content) + nav.ts (section list) +
+│                   # schema.ts / checkContent.ts (build-time check of data.json)
 └── pages/          # Route-level: MainPage, NotFound (ProjectsPage lives in features/projects)
 ```
 
@@ -40,26 +41,30 @@ src/
 
 **State**: `UiProvider` (src/app/providers/UiProvider.tsx) is the only context — theme, toast, clipboard. Access via `useUi()`. Everything else is local component state.
 
-**Cross-route nav jumps**: Navigation scrolls directly when on `/`; from other routes it calls `navigate('/', { state: { scrollTo: id } })` and MainPage performs the scroll on mount.
+**Scrolling between pages**: Navigation scrolls directly when on `/`; from other routes it calls `navigate('/', { state: { scrollTo: id } })`. `useRouteScroll` (called in Layout) does that scroll, opens `/#Section` links at their section, and starts any other new page at the top. Back and forward keep the browser's position.
 
 ## Design system
 
-- All tokens live in `src/shared/styles/tokens.css` as CSS custom properties: colors (`--bg`, `--surface`, `--border`, `--muted`, `--text`, `--heading`, `--accent`), spacing (`--space-xs`…`--space-5xl`), radii, shadows/glows, transitions, layout (`--shell-max`, `--nav-h`). **Always use tokens, never hard-coded values.**
-- **Theming**: dark is `:root` default; light theme overrides under `[data-theme="light"]` (set on `<html>` by `useTheme`, persisted to localStorage `portfolio-theme`, defaults to OS preference).
-- Font: Space Grotesk (Google Fonts, loaded in index.html). Type scale: hero 72px/700, section h2 48px/700, card h3 24px/600, body 16px/400, labels 13px/500.
+- All tokens live in `src/shared/styles/tokens.css` as CSS custom properties: colors (`--bg`, `--surface`, `--border`, `--muted`, `--text`, `--heading`, `--accent`, `--accent-text`, `--error`), spacing (`--space-xs`…`--space-5xl`), radii, shadows/glows, transitions, layout (`--shell-max`, `--nav-h`). **Always use tokens, never hard-coded values.**
+- **Theming**: dark is `:root` default; light theme overrides under `[data-theme="light"]` (on `<html>`). The inline script in `index.html` picks the first theme before anything is drawn: the saved choice, else the OS preference. `useTheme` takes over from there and saves to localStorage `portfolio-theme` only when the visitor toggles.
+- **Contrast**: text needs 4.5:1. Use `--accent` for fills and large headings, `--accent-text` for small accent text, and don't fade text with `opacity`.
+- Font: Space Grotesk, self-hosted (`src/shared/fonts/`, declared in `styles/fonts.css`). Type scale: hero 72px/700, section h2 48px/700, card h3 24px/600, body 16px/400, labels 13px/500.
 - Global utility classes from `base.css` usable in any component: `.shell` (1100px container), `.btn`/`.btn-primary`/`.btn-ghost`, `.icon-btn`, `.card`, `.card-interactive` (hover lift, only for cards that contain a link), `.reveal`.
 - Component styles are CSS Modules (`*.module.css`) colocated with their component; compose with global classes (e.g. `className={`card ${styles.row}`}`).
 - Breakpoints: 980 / 900 / 720 / 600 / 480 px.
 
 ## Key implementation details
 
-- **data.json is the single source of truth** for all portfolio content. `timeline[]` merges work + education entries (`kind: "work" | "edu"`; `to: null` = current). Projects carry `cat`/`desc`/`tags` (`cat` drives the filter chips); `year`, `month` (e.g. `"Nov"`, shown only with `year`), `status`, `img`, `view`, `code` and `npm` are optional (`ProjectCard` hides missing links and shows a name tile when there is no image).
+- **data.json is the single source of truth** for all portfolio content. The build fails on a misspelled or missing item field, an unknown `cat`/`kind`, a broken link format or a missing asset file. New fields and categories go in `src/data/schema.ts` first. Asset paths start with `/assets/`. `timeline[]` merges work + education entries (`kind: "work" | "edu"`; `to: null` = current). Projects carry `cat`/`desc`/`tags` (`cat` drives the filter chips); `year`, `month` (e.g. `"Nov"`, shown only with `year`), `status`, `img`, `view`, `code` and `npm` are optional (`ProjectCard` hides missing links and shows a name tile when there is no image).
 - `timeline.items[].points` (optional string array) is rendered as bullets under the role; `grade` (optional) as a line under the school.
 - `stack.groups[]` holds the tools by type (`label` + `items[]`). `items[].invertOn` (`"dark"` | `"light"`) inverts a single-colour logo in the theme where it would be invisible.
-- Scroll-spy uses IntersectionObserver (`useScrollSpy`), not scroll math; section jumps offset by 80px for the fixed nav (`scrollToId`).
-- Contact form is mailto-only: on a valid submit it opens the visitor's mail client via `window.location.href = mailto:…` with a prefilled subject/body (`ContactForm.tsx`). The copyable contact cards in `Contact.tsx` cover visitors without a configured mail client.
+- Scroll-spy uses IntersectionObserver (`useScrollSpy`), not scroll math, and highlights nothing over the hero; section jumps offset by 80px for the fixed nav (`scrollToId`).
+- Contact form is mailto-only: on a valid submit it opens the visitor's mail client via `window.location.href = mailto:…` with a prefilled subject/body (`ContactForm.tsx`). The text stays in the form, because the page can't tell whether a mail app opened. The copyable contact cards in `Contact.tsx` cover visitors without a configured mail client.
 - SVG icons: add the `.svg` file to `src/shared/icons/`, export it from `index.ts` with the `?react` suffix.
-- `tsconfig.json` `paths` and the Vite alias both map `@` → `/src`; keep them in sync.
-- SEO/OG/JSON-LD metadata lives in `index.html`.
+- The `@` → `src` alias is set once, in `tsconfig.json` `paths`; Vite reads it from there. Global styles are imported first in `main.tsx` so CSS Modules can override them.
+- Page titles and descriptions live in `data.json` `pages`. `vite.plugins.ts` puts them into `index.html` (the `{{…}}` placeholders) and writes `projects.html` and `404.html` next to it; `usePageTitle` updates the tab on in-app navigation. JSON-LD and the share image stay in `index.html`.
+- **Adding a page**: a route in `App.tsx`, an entry in `data.json` `pages`, an `emitFile` in `vite.plugins.ts`, a line in `public/_redirects` and one in `public/sitemap.xml`. Without them the address returns a 404.
+- The build adds a Content-Security-Policy to each page that allows only this site's own files. A new outside script, font, image or API has to be added in `vite.plugins.ts` first (the dev server doesn't apply the policy).
+- Images are WebP: project covers 1120×700, skill logos up to 96px. Replace the file under a new name when a change must show at once, since browsers keep these for a day.
 
-**Deployment**: Netlify — `dist/` is the deploy artifact; `public/_redirects` provides the SPA fallback.
+**Deployment**: Netlify — `dist/` is the deploy artifact. `public/_headers` sets security headers and caching (built files go to `/static` and are cached for good), `public/_redirects` maps `/projects`, and unknown addresses get `404.html` with a 404 status.
