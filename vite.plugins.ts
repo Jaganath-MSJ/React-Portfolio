@@ -31,9 +31,9 @@ function renderPage(template: string, name: PageName) {
 
 /** Lets the pages load only this site's own files, plus the inline scripts of index.html. */
 function contentPolicy(html: string) {
-  const hashes = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(
-    ([, code]) => `'sha256-${createHash('sha256').update(code).digest('base64')}'`
-  );
+  const hashes = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\b[^>]*>/gi)]
+    .filter(([, attributes]) => !attributes.trim()) // one with a src or a data type needs no hash
+    .map(([, , code]) => `'sha256-${createHash('sha256').update(code).digest('base64')}'`);
   return [
     "default-src 'self'",
     `script-src 'self' ${hashes.join(' ')}`,
