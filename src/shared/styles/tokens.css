@@ -8,10 +8,12 @@
   --bg: #0a0a0a;
   --surface: #111111;
   --border: #1e1e1e;
-  --muted: #555555;
+  --muted: #8a8a8a;
   --text: #a0a0a0;
   --heading: #ffffff;
-  --accent: #6366f1;
+  --accent: #6063f0; /* fills and large text */
+  --accent-text: #818cf8; /* accent for small text */
+  --error: #f87171;
   --accent-hover: #4f46e5;
   --glow: rgba(99, 102, 241, 0.15);
   --accent-border: rgba(99, 102, 241, 0.4);
@@ -59,10 +61,12 @@
   --bg: #fafafa;
   --surface: #ffffff;
   --border: #e4e4e7;
-  --muted: #a1a1aa;
+  --muted: #6b6b74;
   --text: #52525b;
   --heading: #09090b;
-  --accent: #6366f1;
+  --accent: #6063f0;
+  --accent-text: #4f46e5;
+  --error: #dc2626;
   --accent-hover: #4f46e5;
   --glow: rgba(99, 102, 241, 0.1);
   --accent-border: rgba(99, 102, 241, 0.35);

@@ -5,7 +5,7 @@ const prefersReducedMotion = () =>
 
 /**
  * Ramps an integer from 0 to `end` once `active` is true, over `duration` ms
- * with an ease-out curve. Returns `end` immediately when reduced motion is
+ * with an ease-out curve, or straight to `end` when reduced motion is
  * preferred. Returns 0 until activated.
  */
 export function useCountUp(end: number, active: boolean, duration = 900) {
@@ -13,15 +13,12 @@ export function useCountUp(end: number, active: boolean, duration = 900) {
 
   useEffect(() => {
     if (!active) return;
-    if (prefersReducedMotion()) {
-      setValue(end);
-      return;
-    }
+    const skipToEnd = prefersReducedMotion();
     let raf = 0;
     let start = 0;
     const step = (ts: number) => {
       if (!start) start = ts;
-      const t = Math.min((ts - start) / duration, 1);
+      const t = skipToEnd ? 1 : Math.min((ts - start) / duration, 1);
       const eased = 1 - Math.pow(1 - t, 3); // easeOutCubic
       setValue(Math.round(eased * end));
       if (t < 1) raf = requestAnimationFrame(step);

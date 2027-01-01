@@ -1,23 +1,23 @@
-import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react";
-import viteTsconfigPaths from "vite-tsconfig-paths";
-import svgr from "vite-plugin-svgr";
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import svgr from 'vite-plugin-svgr';
+import { checkContent, pages } from './vite.plugins.ts';
 
 export default defineConfig({
   plugins: [
+    checkContent(),
     react(),
-    viteTsconfigPaths(), // For TypeScript path mapping
-    svgr({
-      include: "**/*.svg?react", // For SVG imports as React components
-    }),
+    svgr({ include: '**/*.svg?react' }), // SVG imports as React components
+    pages(),
   ],
-  server: {
-    port: 3000, // Match CRA's default port
-    open: true, // Auto-open browser
-  },
   resolve: {
-    alias: {
-      "@": "/src", // Optional: Create path alias
-    },
+    tsconfigPaths: true, // the "@" alias comes from tsconfig.json
+  },
+  build: {
+    assetsDir: 'static', // apart from public/assets, so it can be cached for good (public/_headers)
+  },
+  server: {
+    port: 3000,
+    open: true,
   },
 });

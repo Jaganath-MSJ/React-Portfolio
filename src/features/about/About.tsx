@@ -21,7 +21,7 @@ function StatNumber({ value, active }: { value: string; active: boolean }) {
 
 export function About() {
   const ref = useReveal();
-  const stats = useInView<HTMLDListElement>();
+  const { ref: statsRef, inView: statsInView } = useInView<HTMLDListElement>();
 
   return (
     <section id="About" aria-label="About">
@@ -32,27 +32,24 @@ export function About() {
           accent={data.about.accent}
           caption={data.about.caption}
         />
-        <div className={styles.grid}>
-          <figure className={`reveal ${styles.portrait}`} style={{ '--i': 1 } as CSSProperties}>
-            <img src={data.profile.img} alt={data.profile.nameInc} draggable="false" loading="lazy" decoding="async" />
-          </figure>
-          <div className={`reveal ${styles.body}`} style={{ '--i': 2 } as CSSProperties}>
-            <h3>
-              I'm {data.profile.name}, a <span className={styles.accent}>{data.about.leadAccent}</span>{' '}
-              {data.about.leadTail}
-            </h3>
+        <div className={`reveal ${styles.grid}`} style={{ '--i': 1 } as CSSProperties}>
+          <h3>
+            I'm {data.profile.name}, a <span className={styles.accent}>{data.about.leadAccent}</span>{' '}
+            {data.about.leadTail}
+          </h3>
+          <div className={styles.body}>
             <p>{data.about.blurb}</p>
             <p>{data.about.blurb2}</p>
-            <dl className={styles.stats} ref={stats.ref}>
-              {data.about.stats.map((s) => (
-                <div className={`card ${styles.statCard}`} key={s.lbl}>
-                  <StatNumber value={s.num} active={stats.inView} />
-                  <dd className={styles.statLbl}>{s.lbl}</dd>
-                </div>
-              ))}
-            </dl>
           </div>
         </div>
+        <dl className={`reveal ${styles.stats}`} style={{ '--i': 2 } as CSSProperties} ref={statsRef}>
+          {data.about.stats.map((s) => (
+            <div className={`card ${styles.statCard}`} key={s.lbl}>
+              <StatNumber value={s.num} active={statsInView} />
+              <dd className={styles.statLbl}>{s.lbl}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

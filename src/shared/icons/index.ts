@@ -6,7 +6,6 @@ export { default as IcX } from './x.svg?react';
 export { default as IcCopy } from './copy.svg?react';
 export { default as IcCheck } from './check.svg?react';
 export { default as IcMail } from './mail.svg?react';
-export { default as IcPhone } from './phone.svg?react';
 export { default as IcPin } from './pin.svg?react';
 export { default as IcDownload } from './download.svg?react';
 export { default as IcSend } from './send.svg?react';

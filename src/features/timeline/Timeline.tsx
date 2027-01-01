@@ -1,8 +1,11 @@
 import { useMemo, useState, type CSSProperties } from 'react';
 import data from '@/data/data.json';
+import type { TimelineItem } from '@/data/schema';
 import { SectionHead } from '@/shared/ui/SectionHead';
 import { useReveal } from '@/shared/hooks/useReveal';
 import styles from './Timeline.module.css';
+
+const ITEMS = data.timeline.items as TimelineItem[];
 
 const TABS = [
   { id: 'all', label: 'All' },
@@ -17,8 +20,8 @@ export function Timeline() {
   const ref = useReveal();
 
   const rows = useMemo(() => {
-    if (tab === 'all') return data.timeline.items;
-    return data.timeline.items.filter((r) => r.kind === tab);
+    if (tab === 'all') return ITEMS;
+    return ITEMS.filter((r) => r.kind === tab);
   }, [tab]);
 
   return (
@@ -58,6 +61,14 @@ export function Timeline() {
               <div className={styles.body}>
                 <h3>{r.role}</h3>
                 <p className={styles.org}>{r.org}</p>
+                {r.grade && <p className={styles.grade}>{r.grade}</p>}
+                {r.points && (
+                  <ul className={styles.points}>
+                    {r.points.map((point) => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ul>
+                )}
               </div>
               <span className={`${styles.badge} ${r.to ? '' : styles.live}`}>{r.type}</span>
             </li>

@@ -4,11 +4,11 @@ My personal portfolio website — a single-page showcase of my projects, skills,
 
 🔗 **Live:** [jaganath-portfolio.netlify.app](https://jaganath-portfolio.netlify.app)
 
-[![Portfolio](./public/assets/Portfolio.png)](https://jaganath-portfolio.netlify.app)
+[![Portfolio](./public/assets/share/home.jpg)](https://jaganath-portfolio.netlify.app)
 
 ## About
 
-I'm Jaganath, an Electrical & Electronics Engineering graduate turned web developer, currently shipping React + TypeScript products at Workhall. I build accessible, performant interfaces and publish small open-source utilities on the side.
+I'm Jaganath, an Electrical & Electronics Engineering graduate turned web developer, currently shipping React + TypeScript products at Workhall. I build accessible, performant web and mobile interfaces, and maintain two open-source calendar libraries: [calendar-simple](https://www.npmjs.com/package/calendar-simple) for React and [calendar-simple-native](https://www.npmjs.com/package/calendar-simple-native) for React Native.
 
 ## Tech Stack
 

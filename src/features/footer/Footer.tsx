@@ -10,9 +10,10 @@ export function Footer() {
     <footer className={styles.foot}>
       <div className="shell" ref={ref}>
         <div className={`reveal ${styles.top}`}>
-          <h2 className={styles.display}>
-            {data.footer.title} <span className={styles.accent}>{data.footer.accent}</span>
-          </h2>
+          <div>
+            <p className={styles.name}>{data.profile.nameInc}</p>
+            <p className={styles.role}>{data.hero.role}</p>
+          </div>
           <div className={styles.side}>
             <a href={`mailto:${data.profile.email}`}>
               {data.profile.email} <IcArrowUR width={11} height={11} className={styles.arrow} />

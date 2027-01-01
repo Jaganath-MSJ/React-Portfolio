@@ -25,3 +25,7 @@ yarn-error.log*
 
 # Local Netlify folder
 .netlify
+
+
+# Private notes, kept on this computer only
+/docs

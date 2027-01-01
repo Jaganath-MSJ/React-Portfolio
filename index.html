@@ -3,39 +3,40 @@
   <head>
     <meta charset="utf-8" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Jaganath M S — Frontend Engineer · Portfolio</title>
-    <meta
-      name="description"
-      content="Portfolio of Jaganath M S — frontend engineer shipping React + TypeScript products at Workhall. Side projects, tooling stack, experience timeline and contact."
-    />
-    <link rel="canonical" href="https://jaganath-portfolio.netlify.app/" />
+    <title>{{title}}</title>
+    <meta name="description" content="{{description}}" />
+    <link rel="canonical" href="{{url}}" />
     <meta name="theme-color" content="#0a0a0a" />
+    <script>
+      // Sets the theme before anything is drawn, so nobody sees a flash of the other one.
+      (function () {
+        var theme;
+        try {
+          theme = localStorage.getItem('portfolio-theme');
+        } catch (e) {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
 
     <!-- Open Graph / Twitter -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Jaganath M S — Frontend Engineer" />
-    <meta
-      property="og:description"
-      content="Frontend engineer shipping React + TypeScript products at Workhall. Side projects, stack and contact."
-    />
-    <meta property="og:url" content="https://jaganath-portfolio.netlify.app/" />
-    <meta property="og:image" content="https://jaganath-portfolio.netlify.app/assets/Portfolio.png" />
+    <meta property="og:title" content="{{title}}" />
+    <meta property="og:description" content="{{description}}" />
+    <meta property="og:url" content="{{url}}" />
+    <meta property="og:site_name" content="Jaganath M S" />
+    <meta property="og:image" content="https://jaganath-portfolio.netlify.app/assets/share/home.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="{{title}}" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Jaganath M S — Frontend Engineer" />
-    <meta
-      name="twitter:description"
-      content="Frontend engineer shipping React + TypeScript products at Workhall."
-    />
-    <meta name="twitter:image" content="https://jaganath-portfolio.netlify.app/assets/Portfolio.png" />
-
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <meta name="twitter:title" content="{{title}}" />
+    <meta name="twitter:description" content="{{description}}" />
+    <meta name="twitter:image" content="https://jaganath-portfolio.netlify.app/assets/share/home.jpg" />
 
     <!-- Structured data -->
     <script type="application/ld+json">
@@ -48,13 +49,21 @@
         "url": "https://jaganath-portfolio.netlify.app/",
         "sameAs": [
           "https://www.linkedin.com/in/jaganathms",
-          "https://github.com/Jaganath-MSJ",
-          "https://t.me/MSJ_J"
+          "https://github.com/Jaganath-MSJ"
         ]
       }
     </script>
   </head>
   <body>
+    <!-- Netlify finds the contact form here when it deploys, because the visible one
+         (ContactForm.tsx) is drawn by React. Field names must be the same in both. -->
+    <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input name="bot-field" />
+      <input name="subject" />
+      <input name="name" />
+      <input name="email" type="email" />
+      <textarea name="message"></textarea>
+    </form>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

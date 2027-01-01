@@ -1,3 +1,22 @@
+.groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+.group {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: var(--space-lg);
+}
+.group h3 {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--heading);
+  /* centres the label on the first row of cards */
+  padding-top: calc(var(--space-base) + var(--space-xs));
+}
+
 .grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -7,8 +26,8 @@
 .skillCard {
   display: flex;
   align-items: center;
-  gap: var(--space-base);
-  padding: var(--space-base) var(--space-lg);
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-base);
 }
 
 .icon {
@@ -28,34 +47,42 @@
   height: 100%;
   object-fit: contain;
 }
-
-.label {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
+/* single-colour logos that would vanish against one of the themes */
+.invertDark,
+:global([data-theme='light']) .invertLight {
+  filter: invert(1);
 }
+:global([data-theme='light']) .invertDark {
+  filter: none;
+}
+
 .name {
+  min-width: 0;
   font-size: 16px;
   font-weight: 500;
   line-height: 1.2;
-  letter-spacing: 0;
   color: var(--heading);
-}
-.tag {
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  color: var(--muted);
 }
 
 @media (max-width: 900px) {
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
+  .group {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+  .group h3 {
+    padding-top: 0;
   }
 }
 @media (max-width: 600px) {
   .grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-sm);
+  }
+  .skillCard {
+    gap: var(--space-sm);
+    padding: var(--space-md);
+  }
+  .name {
+    font-size: 15px;
   }
 }

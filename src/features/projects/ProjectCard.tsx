@@ -1,17 +1,7 @@
 import type { CSSProperties } from 'react';
+import type { Project } from '@/data/schema';
 import { IcArrowUR } from '@/shared/icons';
 import styles from './Projects.module.css';
-
-export interface Project {
-  label: string;
-  year: number;
-  cat: string;
-  desc: string;
-  tags: string[];
-  img: string;
-  view: string;
-  code: string;
-}
 
 export function ProjectCard({
   project,
@@ -22,24 +12,47 @@ export function ProjectCard({
   index?: number;
   animate?: boolean;
 }) {
+  const media = project.img ? (
+    <img src={project.img} alt={project.label} draggable="false" loading="lazy" decoding="async" />
+  ) : (
+    <span className={styles.placeholder} aria-hidden="true">
+      {project.label}
+    </span>
+  );
+  const mediaHref = project.view ?? project.code;
+
   return (
     <li
-      className={`card ${animate ? 'reveal' : ''} ${styles.projectCard}`}
+      className={`card ${mediaHref ? 'card-interactive' : ''} ${animate ? 'reveal' : ''} ${styles.projectCard}`}
       style={{ '--i': index } as CSSProperties}
     >
-      <a
-        className={styles.img}
-        href={project.view}
-        target="_blank"
-        rel="noreferrer"
-        aria-label={`${project.label} — live preview`}
-      >
-        <img src={project.img} alt={project.label} draggable="false" loading="lazy" decoding="async" />
-      </a>
+      {mediaHref ? (
+        <a
+          className={styles.img}
+          href={mediaHref}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={`${project.label} — ${project.view ? 'live preview' : 'source code'}`}
+        >
+          {media}
+        </a>
+      ) : (
+        <div className={styles.img}>{media}</div>
+      )}
       <div className={styles.meta}>
-        <span className={styles.yr}>{project.year}</span>
-        <span className={styles.metaDot} aria-hidden="true" />
+        {project.year && (
+          <>
+            <span className={styles.yr}>{project.month ? `${project.month} ${project.year}` : project.year}</span>
+            <span className={styles.metaDot} aria-hidden="true" />
+          </>
+        )}
         <span>{project.cat}</span>
+        {project.status && (
+          <>
+            <span className={styles.metaDot} aria-hidden="true" />
+            <span className={styles.status}>{project.status}</span>
+          </>
+        )}
       </div>
       <h3>{project.label}</h3>
       <p className={styles.desc}>{project.desc}</p>
@@ -50,14 +63,25 @@ export function ProjectCard({
           </li>
         ))}
       </ul>
-      <div className={styles.actions}>
-        <a className={styles.link} href={project.view} target="_blank" rel="noreferrer">
-          Live <IcArrowUR width={12} height={12} className={styles.arrow} />
-        </a>
-        <a className={styles.link} href={project.code} target="_blank" rel="noreferrer">
-          Code <IcArrowUR width={12} height={12} className={styles.arrow} />
-        </a>
-      </div>
+      {mediaHref && (
+        <div className={styles.actions}>
+          {project.view && (
+            <a className={styles.link} href={project.view} target="_blank" rel="noreferrer">
+              Live <IcArrowUR width={12} height={12} className={styles.arrow} />
+            </a>
+          )}
+          {project.code && (
+            <a className={styles.link} href={project.code} target="_blank" rel="noreferrer">
+              Code <IcArrowUR width={12} height={12} className={styles.arrow} />
+            </a>
+          )}
+          {project.npm && (
+            <a className={styles.link} href={project.npm} target="_blank" rel="noreferrer">
+              npm <IcArrowUR width={12} height={12} className={styles.arrow} />
+            </a>
+          )}
+        </div>
+      )}
     </li>
   );
 }

@@ -1,13 +1,12 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useState } from 'react';
 import data from '@/data/data.json';
-import { ProjectCard, type Project } from './ProjectCard';
+import type { Project } from '@/data/schema';
+import { ProjectCard } from './ProjectCard';
 import styles from './Projects.module.css';
 
 const PROJECTS = data.projects.items as Project[];
 
 export function ProjectsGrid() {
-  // remember which cards already revealed so switching filters doesn't replay them
-  const seen = useRef<Set<string>>(new Set());
   const cats = useMemo(() => {
     const counts: Record<string, number> = { All: PROJECTS.length };
     PROJECTS.forEach((p) => {
@@ -17,13 +16,9 @@ export function ProjectsGrid() {
   }, []);
 
   const [filter, setFilter] = useState('All');
+  // cards rise in on the first load only, not each time the filter changes
+  const [animate, setAnimate] = useState(true);
   const filtered = filter === 'All' ? PROJECTS : PROJECTS.filter((p) => p.cat === filter);
-
-  // mark currently-rendered cards as seen after paint (not during render, so
-  // StrictMode's double render can't flip the first-load animation off)
-  useEffect(() => {
-    filtered.forEach((p) => seen.current.add(p.label));
-  });
 
   return (
     <>
@@ -35,7 +30,10 @@ export function ProjectsGrid() {
             role="tab"
             aria-selected={filter === c.key}
             className={`${styles.chip} ${filter === c.key ? styles.chipActive : ''}`}
-            onClick={() => setFilter(c.key)}
+            onClick={() => {
+              setFilter(c.key);
+              setAnimate(false);
+            }}
           >
             {c.key}
             <span className={styles.count}>{c.count}</span>
@@ -47,7 +45,7 @@ export function ProjectsGrid() {
           <ProjectCard
             project={p}
             index={Math.min(i + 1, 6)}
-            animate={!seen.current.has(p.label)}
+            animate={animate}
             key={p.label}
           />
         ))}

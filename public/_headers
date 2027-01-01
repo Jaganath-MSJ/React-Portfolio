@@ -1,0 +1,17 @@
+# Security headers for every page and file (the content policy is added to the
+# pages by the build, see vite.plugins.ts)
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# Built files get a new name whenever they change, so browsers can keep them
+/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# These keep their names, so browsers check for a new version after a day
+/assets/projects/*
+  Cache-Control: public, max-age=86400
+/assets/skills/*
+  Cache-Control: public, max-age=86400
